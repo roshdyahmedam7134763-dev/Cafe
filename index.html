@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Verdant Coffee — Nature's Finest, Cup by Cup">
+<title>Verdant Coffee — Nature's Finest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=DM+Sans:wght@200;300;400;500&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   VERDANT — FOREST GREEN × IVORY × ROSE COPPER PALETTE
+   ============================================================ */
+:root {
+  /* DARK THEME */
+  --ink:          #0d1510;
+  --forest:       #142018;
+  --moss:         #1e2e22;
+  --canopy:       #253628;
+  --fern:         #2f4535;
+  --sage:         #3d5c44;
+  --copper:       #b87355;
+  --copper-light: #d4946e;
+  --copper-glow:  #e8b090;
+  --rose:         #c97d6e;
+  --ivory:        #f2ede4;
+  --ivory-warm:   #faf7f0;
+  --ivory-dim:    #d8d0c4;
+  --text-p:       #e8e2d8;
+  --text-s:       #9aab9e;
+  --text-m:       #5e7362;
+  --border:       rgba(184,115,85,0.18);
+  --border-h:     rgba(184,115,85,0.45);
+  --glass:        rgba(20,32,24,0.78);
+  --shadow:       0 12px 50px rgba(0,0,0,0.55);
+  --shadow-c:     0 6px 30px rgba(184,115,85,0.25);
+  --r:            14px;
+  --rl:           22px;
+  --ease:         0.42s cubic-bezier(0.16,1,0.3,1);
+  --nav-h:        76px;
+}
+[data-theme="light"] {
+  --ink:          #f2ede4;
+  --forest:       #faf7f0;
+  --moss:         #edeae1;
+  --canopy:       #e4e0d4;
+  --fern:         #d4cfc4;
+  --text-p:       #0d1510;
+  --text-s:       #3d5c44;
+  --text-m:       #7a9480;
+  --border:       rgba(63,92,68,0.18);
+  --border-h:     rgba(63,92,68,0.4);
+  --glass:        rgba(242,237,228,0.88);
+  --shadow:       0 12px 50px rgba(13,21,16,0.12);
+}
+
+/* ============================================================
+   RESET
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',sans-serif;font-weight:300;
+  background:var(--ink);color:var(--text-p);
+  overflow-x:hidden;cursor:none;
+  transition:background var(--ease),color var(--ease);
+}
+[data-lang="ar"] *{font-family:'Tajawal',sans-serif}
+[data-lang="ar"] h1,[data-lang="ar"] h2,[data-lang="ar"] h3{font-weight:700}
+a{text-decoration:none;color:inherit}
+button{border:none;background:none;font-family:inherit;cursor:none}
+img{display:block;max-width:100%}
+ul{list-style:none}
+
+/* ============================================================
+   GRAIN OVERLAY
+   ============================================================ */
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:9998;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity:0.032;
+}
+
+/* ============================================================
+   CURSOR
+   ============================================================ */
+#cur{position:fixed;top:0;left:0;pointer-events:none;z-index:9999}
+.c-outer{
+  width:40px;height:40px;border-radius:50%;
+  border:1.5px solid var(--copper);
+  transform:translate(-50%,-50%);
+  transition:width .35s,height .35s,border-color .35s;
+  opacity:.55;
+}
+.c-inner{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--copper);
+  transform:translate(-50%,-50%);
+  transition:transform .1s;
+}
+#cur.hov .c-outer{width:60px;height:60px;opacity:.9;border-color:var(--copper-light)}
+#cur.clk .c-inner{transform:translate(-50%,-50%) scale(2.5)}
+
+/* ============================================================
+   LOADER
+   ============================================================ */
+#ldr{
+  position:fixed;inset:0;z-index:10000;
+  background:var(--ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2rem;transition:opacity .9s,visibility .9s;
+}
+#ldr.out{opacity:0;visibility:hidden}
+.ldr-word{
+  display:flex;gap:4px;
+}
+.ldr-word span{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3rem,9vw,6rem);
+  font-weight:400;color:var(--ivory);
+  opacity:0;transform:translateY(30px);
+  animation:ldrChar .6s cubic-bezier(.16,1,.3,1) forwards;
+}
+.ldr-word span:nth-child(1){animation-delay:.05s}
+.ldr-word span:nth-child(2){animation-delay:.1s}
+.ldr-word span:nth-child(3){animation-delay:.15s}
+.ldr-word span:nth-child(4){animation-delay:.2s}
+.ldr-word span:nth-child(5){animation-delay:.25s}
+.ldr-word span:nth-child(6){animation-delay:.3s}
+.ldr-word span:nth-child(7){animation-delay:.35s}
+.ldr-tagline{
+  font-size:.72rem;letter-spacing:.4em;text-transform:uppercase;
+  color:var(--text-m);opacity:0;
+  animation:fadeIn .8s .7s ease forwards;
+}
+@keyframes ldrChar{to{opacity:1;transform:none}}
+@keyframes fadeIn{to{opacity:1}}
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+nav{
+  position:fixed;top:0;inset-x:0;z-index:1000;
+  height:var(--nav-h);
+  display:flex;align-items:center;
+  padding:0 clamp(1.5rem,5vw,4rem);
+  transition:background .5s,box-shadow .5s;
+}
+nav.sc{
+  background:var(--glass);
+  backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);
+  box-shadow:0 1px 0 var(--border),0 8px 40px rgba(0,0,0,.3);
+}
+.n-brand{
+  font-family:'Playfair Display',serif;
+  font-size:1.6rem;font-weight:500;
+  color:var(--copper-light);letter-spacing:.06em;
+  flex-shrink:0;
+}
+.n-links{display:flex;gap:2rem;margin:0 auto}
+.n-links a{
+  font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:400;
+  color:var(--text-s);transition:color var(--ease);position:relative;padding-bottom:4px;
+}
+.n-links a::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:var(--copper);transform:scaleX(0);
+  transition:transform var(--ease);transform-origin:right;
+}
+[dir=rtl] .n-links a::after{transform-origin:left}
+.n-links a:hover{color:var(--copper-light)}
+.n-links a:hover::after,.n-links a:focus::after{transform:scaleX(1);transform-origin:left}
+[dir=rtl] .n-links a:hover::after{transform-origin:right}
+.n-ctrl{display:flex;align-items:center;gap:.85rem;flex-shrink:0}
+.n-btn{
+  width:36px;height:36px;border-radius:50%;
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text-s);font-size:.7rem;letter-spacing:.08em;
+  transition:all var(--ease);cursor:none;
+}
+.n-btn:hover{border-color:var(--copper);color:var(--copper);background:rgba(184,115,85,.08)}
+.n-lang{width:auto;padding:0 14px;border-radius:18px;font-size:.68rem}
+.n-cta{
+  padding:0 22px;height:38px;border-radius:19px;
+  background:var(--copper);color:var(--ivory-warm);
+  font-size:.7rem;letter-spacing:.12em;font-weight:500;text-transform:uppercase;
+  transition:all var(--ease);display:flex;align-items:center;
+}
+.n-cta:hover{background:var(--copper-light);transform:translateY(-1px);box-shadow:var(--shadow-c)}
+.hamburger{display:none;flex-direction:column;gap:5px}
+.hamburger span{width:22px;height:1.5px;background:var(--text-s);transition:all var(--ease)}
+
+/* ============================================================
+   MOBILE MENU
+   ============================================================ */
+.mob-menu{
+  position:fixed;inset:0;z-index:990;
+  background:var(--glass);backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2rem;opacity:0;pointer-events:none;transition:opacity var(--ease);
+}
+.mob-menu.open{opacity:1;pointer-events:auto}
+.mob-menu .n-links{flex-direction:column;text-align:center;gap:1.8rem}
+.mob-menu .n-links a{font-size:1.1rem}
+.mob-x{
+  position:absolute;top:1.5rem;
+  width:42px;height:42px;border-radius:50%;
+  border:1px solid var(--border);color:var(--text-s);
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+}
+[dir=ltr] .mob-x{right:1.5rem}
+[dir=rtl] .mob-x{left:1.5rem}
+
+/* ============================================================
+   HERO — EDITORIAL SPLIT
+   ============================================================ */
+#hero{
+  position:relative;min-height:100vh;
+  display:grid;grid-template-columns:1fr 1fr;
+  overflow:hidden;
+}
+.hero-left{
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:calc(var(--nav-h) + 4rem) clamp(2rem,5vw,5rem) 5rem;
+  background:var(--ink);
+}
+/* angled divider */
+.hero-left::after{
+  content:'';
+  position:absolute;top:0;right:-60px;bottom:0;width:120px;z-index:3;
+  background:var(--ink);
+  clip-path:polygon(0 0,40% 0,100% 100%,0 100%);
+  transition:background var(--ease);
+}
+[dir=rtl] .hero-left::after{
+  right:auto;left:-60px;
+  clip-path:polygon(60% 0,100% 0,100% 100%,0 100%);
+}
+.hero-right{
+  position:relative;
+  background:url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=1200&q=80') center/cover no-repeat;
+}
+.hero-right::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to right,var(--ink) 0%,transparent 40%);
+}
+[dir=rtl] .hero-right::before{
+  background:linear-gradient(to left,var(--ink) 0%,transparent 40%);
+}
+.h-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:.66rem;letter-spacing:.35em;text-transform:uppercase;
+  color:var(--copper);margin-bottom:2rem;
+  animation:fadeUp .7s ease both;
+}
+.h-eyebrow::before{content:'';width:28px;height:1px;background:var(--copper)}
+h1.h-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3.2rem,6vw,6rem);
+  font-weight:400;line-height:1.08;
+  margin-bottom:1.75rem;
+  animation:fadeUp .7s .12s ease both;
+}
+h1.h-title em{font-style:italic;color:var(--copper-light)}
+h1.h-title strong{font-weight:700;color:var(--ivory)}
+.h-desc{
+  font-size:clamp(.88rem,1.3vw,1rem);font-weight:300;line-height:1.85;
+  color:var(--text-s);max-width:420px;margin-bottom:2.5rem;
+  animation:fadeUp .7s .24s ease both;
+}
+.h-btns{
+  display:flex;gap:1rem;flex-wrap:wrap;
+  animation:fadeUp .7s .36s ease both;
+}
+.btn-fill{
+  height:52px;padding:0 30px;border-radius:26px;
+  background:var(--copper);color:var(--ivory-warm);
+  font-size:.78rem;letter-spacing:.14em;font-weight:500;text-transform:uppercase;
+  transition:all var(--ease);display:inline-flex;align-items:center;gap:10px;cursor:none;
+}
+.btn-fill:hover{background:var(--copper-light);transform:translateY(-2px);box-shadow:0 14px 40px rgba(184,115,85,.35)}
+.btn-ghost{
+  height:52px;padding:0 30px;border-radius:26px;
+  border:1px solid var(--border);color:var(--text-p);
+  font-size:.78rem;letter-spacing:.14em;font-weight:300;text-transform:uppercase;
+  transition:all var(--ease);display:inline-flex;align-items:center;gap:10px;cursor:none;
+}
+.btn-ghost:hover{border-color:var(--copper);color:var(--copper-light);transform:translateY(-2px)}
+.h-scroll{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  writing-mode:vertical-rl;
+  font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--text-m);display:flex;align-items:center;gap:10px;
+  z-index:4;animation:fadeIn 1.5s 1s ease both;
+}
+.h-scroll::after{content:'';width:1px;height:48px;background:linear-gradient(transparent,var(--copper));animation:scPulse 2s ease infinite}
+@keyframes scPulse{0%,100%{opacity:.4}50%{opacity:1}}
+.h-pills{
+  display:flex;gap:.75rem;flex-wrap:wrap;margin-top:2.5rem;
+  animation:fadeUp .7s .48s ease both;
+}
+.pill{
+  padding:6px 14px;border-radius:20px;border:1px solid var(--border);
+  font-size:.68rem;letter-spacing:.1em;color:var(--text-s);
+  display:flex;align-items:center;gap:6px;
+}
+.pill-dot{width:5px;height:5px;border-radius:50%;background:var(--copper);flex-shrink:0}
+
+/* ============================================================
+   SECTION BASE
+   ============================================================ */
+section{padding:clamp(5rem,10vw,9rem) clamp(1.5rem,5vw,4rem)}
+.s-label{
+  font-size:.64rem;letter-spacing:.35em;text-transform:uppercase;
+  color:var(--copper);display:flex;align-items:center;gap:10px;margin-bottom:1rem;
+}
+.s-label span{display:block;width:24px;height:1px;background:var(--copper);opacity:.7}
+.s-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,4.5vw,3.8rem);
+  font-weight:400;line-height:1.2;margin-bottom:1rem;
+}
+.s-title em{font-style:italic;color:var(--copper-light)}
+.s-sub{font-size:.9rem;font-weight:300;line-height:1.85;color:var(--text-s);max-width:500px}
+.ctr{text-align:center}.ctr .s-label{justify-content:center}.ctr .s-sub{margin:0 auto}
+.wrap{max-width:1260px;margin:0 auto}
+
+/* ============================================================
+   ABOUT — MAGAZINE LAYOUT
+   ============================================================ */
+#about{background:var(--forest)}
+.ab-grid{
+  display:grid;grid-template-columns:45% 1fr;
+  gap:clamp(3rem,6vw,7rem);align-items:center;
+}
+.ab-visual{position:relative}
+.ab-main{
+  border-radius:var(--rl);overflow:hidden;
+  aspect-ratio:3/4;
+}
+.ab-main img{width:100%;height:100%;object-fit:cover}
+.ab-float{
+  position:absolute;right:-28px;bottom:48px;
+  width:55%;border-radius:var(--r);overflow:hidden;
+  border:4px solid var(--forest);box-shadow:var(--shadow);
+  aspect-ratio:4/3;
+  transition:background var(--ease);
+}
+[dir=rtl] .ab-float{right:auto;left:-28px}
+.ab-float img{width:100%;height:100%;object-fit:cover}
+.ab-badge{
+  position:absolute;top:28px;right:-16px;
+  width:80px;height:80px;border-radius:50%;
+  background:var(--copper);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 0 0 6px var(--forest),0 0 0 7px var(--copper);
+  z-index:2;
+}
+[dir=rtl] .ab-badge{right:auto;left:-16px}
+.ab-badge .yr{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--ivory-warm);line-height:1}
+.ab-badge .lb{font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(242,237,228,.7)}
+.ab-text{padding:clamp(0,2vw,1.5rem) 0}
+.ab-quote{
+  margin:2rem 0;padding:1.5rem 1.5rem 1.5rem 2rem;
+  border-left:3px solid var(--copper);
+  background:rgba(184,115,85,.06);border-radius:0 var(--r) var(--r) 0;
+}
+[dir=rtl] .ab-quote{border-left:none;border-right:3px solid var(--copper);border-radius:var(--r) 0 0 var(--r)}
+.ab-quote p{font-family:'Playfair Display',serif;font-size:1.1rem;font-style:italic;color:var(--ivory-dim);line-height:1.7}
+.ab-quote cite{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--copper);margin-top:.75rem;font-style:normal}
+.ab-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.ab-fact{
+  padding:1.2rem;border-radius:var(--r);
+  border:1px solid var(--border);background:var(--moss);
+  text-align:center;transition:all var(--ease);
+}
+.ab-fact:hover{border-color:var(--border-h);transform:translateY(-3px);box-shadow:var(--shadow-c)}
+.ab-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:500;color:var(--copper-light)}
+.ab-lbl{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-m);margin-top:4px}
+
+/* ============================================================
+   MENU
+   ============================================================ */
+#menu{background:var(--ink)}
+.m-header{text-align:center;margin-bottom:3rem}
+.m-tabs{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-bottom:3rem}
+.m-tab{
+  padding:9px 22px;border-radius:22px;
+  border:1px solid var(--border);
+  font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--text-s);transition:all var(--ease);cursor:none;
+}
+.m-tab.on,.m-tab:hover{background:var(--copper);color:var(--ivory-warm);border-color:var(--copper)}
+.m-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
+  gap:1.25rem;
+}
+.m-card{
+  border-radius:var(--rl);border:1px solid var(--border);
+  background:var(--moss);overflow:hidden;
+  transition:all var(--ease);display:none;
+}
+.m-card.on{display:block}
+.m-card:hover{transform:translateY(-7px);box-shadow:var(--shadow),var(--shadow-c);border-color:var(--border-h)}
+.m-img{height:210px;overflow:hidden;position:relative}
+.m-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+.m-card:hover .m-img img{transform:scale(1.07)}
+.m-tag{
+  position:absolute;top:12px;
+  background:var(--copper);color:var(--ivory-warm);
+  padding:4px 12px;border-radius:12px;
+  font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500;
+}
+[dir=ltr] .m-tag{left:12px}
+[dir=rtl] .m-tag{right:12px}
+.m-body{padding:1.4rem}
+.m-name{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:400;margin-bottom:.4rem}
+.m-desc{font-size:.76rem;color:var(--text-m);line-height:1.65;margin-bottom:1rem}
+.m-foot{display:flex;align-items:center;justify-content:space-between}
+.m-price{font-family:'Playfair Display',serif;font-size:1.45rem;color:var(--copper-light);font-weight:400}
+.m-stars{color:var(--copper);font-size:.78rem;display:flex;gap:2px}
+.m-add{
+  width:35px;height:35px;border-radius:50%;
+  background:var(--copper);color:var(--ivory-warm);
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+  transition:all var(--ease);cursor:none;
+}
+.m-add:hover{background:var(--copper-light);transform:scale(1.12) rotate(90deg)}
+
+/* ============================================================
+   OFFERS — BENTO GRID
+   ============================================================ */
+#offers{background:var(--forest)}
+.off-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-template-rows:auto auto;
+  gap:1.25rem;margin-top:3rem;
+}
+.off-card{
+  border-radius:var(--rl);overflow:hidden;position:relative;
+  min-height:320px;display:flex;flex-direction:column;justify-content:flex-end;
+  cursor:none;
+}
+.off-card:hover .off-bg{transform:scale(1.06)}
+.off-card::before{
+  content:'';position:absolute;inset:0;z-index:1;
+  background:linear-gradient(to top,rgba(13,21,16,.95) 0%,rgba(13,21,16,.2) 65%,transparent);
+  transition:all var(--ease);
+}
+.off-card:hover::before{background:linear-gradient(to top,rgba(13,21,16,.98) 0%,rgba(13,21,16,.4) 70%,transparent)}
+.off-bg{
+  position:absolute;inset:0;background-size:cover;background-position:center;
+  transition:transform .7s ease;
+}
+.off-body{position:relative;z-index:2;padding:1.75rem}
+.off-tag{
+  display:inline-block;padding:4px 12px;border-radius:12px;
+  background:var(--copper);color:var(--ivory-warm);
+  font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500;margin-bottom:.65rem;
+}
+.off-title{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:400;line-height:1.25;margin-bottom:.4rem}
+.off-desc{font-size:.76rem;color:rgba(232,226,216,.7);line-height:1.6;margin-bottom:.9rem}
+.off-price{display:flex;align-items:baseline;gap:8px}
+.off-old{font-size:.85rem;color:var(--text-m);text-decoration:line-through}
+.off-new{font-family:'Playfair Display',serif;font-size:1.55rem;color:var(--copper-light)}
+.off-card.big{grid-column:span 2;min-height:400px}
+.off-card.big .off-title{font-size:2.2rem}
+
+/* ============================================================
+   GALLERY — MASONRY-LIKE
+   ============================================================ */
+#gallery{background:var(--ink)}
+.g-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-template-rows:200px 200px;
+  gap:.9rem;margin-top:3rem;
+}
+.g-item{border-radius:var(--r);overflow:hidden;position:relative;cursor:none}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+.g-item:hover img{transform:scale(1.09)}
+.g-item::after{
+  content:'';position:absolute;inset:0;
+  background:rgba(184,115,85,0);transition:background var(--ease);
+}
+.g-item:hover::after{background:rgba(184,115,85,.12)}
+.g-item.w2{grid-column:span 2}
+.g-item.r2{grid-row:span 2}
+
+/* ============================================================
+   REVIEWS — CARD CAROUSEL
+   ============================================================ */
+#reviews{background:var(--forest)}
+.rv-wrap{overflow:hidden;margin-top:3rem}
+.rv-track{
+  display:flex;gap:1.25rem;width:max-content;
+  animation:slideL 45s linear infinite;
+}
+.rv-track:hover{animation-play-state:paused}
+@keyframes slideL{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+[dir=rtl] .rv-track{animation-name:slideR}
+@keyframes slideR{0%{transform:translateX(0)}100%{transform:translateX(50%)}}
+.rv-card{
+  width:320px;flex-shrink:0;padding:2rem;
+  border-radius:var(--rl);border:1px solid var(--border);
+  background:var(--moss);transition:border-color var(--ease);
+}
+.rv-card:hover{border-color:var(--border-h)}
+.rv-stars{display:flex;gap:3px;color:var(--copper);font-size:.85rem;margin-bottom:1rem}
+.rv-text{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:1rem;line-height:1.75;color:var(--ivory-dim);margin-bottom:1.5rem;
+}
+.rv-author{display:flex;align-items:center;gap:12px}
+.rv-av{width:40px;height:40px;border-radius:50%;overflow:hidden;border:2px solid var(--border);flex-shrink:0}
+.rv-av img{width:100%;height:100%;object-fit:cover}
+.rv-name{font-size:.82rem;font-weight:500;letter-spacing:.04em}
+.rv-role{font-size:.68rem;color:var(--text-m);margin-top:2px}
+
+/* ============================================================
+   BOOKING
+   ============================================================ */
+#booking{background:var(--ink);position:relative;overflow:hidden}
+#booking::before{
+  content:'';position:absolute;
+  width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(63,92,68,.2) 0%,transparent 70%);
+  top:-200px;right:-200px;pointer-events:none;
+}
+[dir=rtl] #booking::before{right:auto;left:-200px}
+.bk-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(3rem,6vw,6rem);align-items:start}
+.bk-info h3{
+  font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:400;
+  color:var(--copper-light);margin-bottom:1.5rem;
+}
+.bk-details{display:flex;flex-direction:column;gap:1rem;margin-bottom:2rem}
+.bk-det{display:flex;align-items:center;gap:14px;font-size:.82rem;color:var(--text-s)}
+.bk-det-ic{font-size:1.15rem;flex-shrink:0;width:22px}
+.f-card{
+  background:var(--moss);border-radius:var(--rl);
+  border:1px solid var(--border);padding:2.25rem;
+}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.fg{margin-bottom:1.2rem}
+.fg label{
+  display:block;font-size:.68rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--text-m);margin-bottom:7px;
+}
+.fg input,.fg select,.fg textarea{
+  width:100%;padding:11px 15px;border-radius:10px;
+  border:1px solid var(--border);background:var(--canopy);
+  color:var(--text-p);font-size:.85rem;font-family:inherit;
+  transition:all var(--ease);outline:none;appearance:none;
+}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--copper);background:var(--fern)}
+.fg textarea{height:96px;resize:none}
+.fg select option{background:var(--moss)}
+.f-submit{
+  width:100%;height:50px;border-radius:25px;
+  background:var(--copper);color:var(--ivory-warm);
+  font-size:.78rem;letter-spacing:.14em;font-weight:500;text-transform:uppercase;
+  transition:all var(--ease);cursor:none;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+}
+.f-submit:hover{background:var(--copper-light);box-shadow:var(--shadow-c)}
+
+/* ============================================================
+   APP
+   ============================================================ */
+#app{background:var(--forest);position:relative;overflow:hidden}
+#app::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 50% 70% at 75% 50%,rgba(61,92,68,.35),transparent 70%),
+    radial-gradient(ellipse 25% 40% at 15% 50%,rgba(184,115,85,.07),transparent 60%);
+}
+.ap-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(3rem,6vw,6rem);align-items:center}
+.ap-features{margin:2.5rem 0;display:flex;flex-direction:column;gap:1.25rem}
+.ap-feat{display:flex;align-items:flex-start;gap:16px}
+.ap-icon{
+  width:42px;height:42px;border-radius:11px;
+  background:rgba(184,115,85,.12);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;flex-shrink:0;
+}
+.ap-feat h4{font-size:.88rem;font-weight:500;margin-bottom:4px}
+.ap-feat p{font-size:.76rem;color:var(--text-m);line-height:1.65}
+.ap-stores{display:flex;gap:1rem;flex-wrap:wrap}
+.ap-store{
+  display:flex;align-items:center;gap:11px;
+  padding:11px 18px;border-radius:11px;
+  border:1px solid var(--border);background:var(--moss);
+  transition:all var(--ease);cursor:none;
+}
+.ap-store:hover{border-color:var(--copper);transform:translateY(-3px);box-shadow:var(--shadow-c)}
+.ap-store-ico{font-size:1.5rem}
+.ap-store small{display:block;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-m)}
+.ap-store strong{font-size:.88rem;font-weight:500}
+/* PHONE */
+.ph-wrap{display:flex;justify-content:center;position:relative}
+.ph{
+  width:240px;border-radius:36px;overflow:hidden;
+  border:2px solid var(--border);
+  box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(184,115,85,.1);
+  animation:phFloat 7s ease-in-out infinite;
+}
+@keyframes phFloat{0%,100%{transform:translateY(0) rotate(2deg)}50%{transform:translateY(-18px) rotate(2deg)}}
+.ph-screen{background:linear-gradient(135deg,var(--moss) 0%,var(--canopy) 100%);padding:26px 18px 18px}
+.ph-notch{width:72px;height:6px;border-radius:3px;background:var(--fern);margin:0 auto 18px}
+.ph-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.ph-logo{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--copper-light)}
+.ph-dot{width:28px;height:28px;border-radius:50%;background:var(--fern);border:2px solid var(--border)}
+.ph-hero{height:130px;border-radius:14px;overflow:hidden;margin-bottom:14px}
+.ph-hero img{width:100%;height:100%;object-fit:cover}
+.ph-order{
+  background:var(--copper);border-radius:11px;
+  padding:12px 14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;
+}
+.ph-order small{font-size:.55rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(242,237,228,.6);display:block;margin-bottom:2px}
+.ph-order strong{font-size:.82rem;color:var(--ivory-warm)}
+.ph-order .pr{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--ivory-warm);font-weight:500}
+.ph-items{display:flex;flex-direction:column;gap:8px}
+.ph-item{
+  display:flex;align-items:center;gap:9px;
+  padding:9px;background:var(--fern);border-radius:9px;
+}
+.ph-item-img{width:32px;height:32px;border-radius:7px;overflow:hidden;flex-shrink:0}
+.ph-item-img img{width:100%;height:100%;object-fit:cover}
+.ph-item small{font-size:.55rem;color:var(--text-m);display:block}
+.ph-item span{font-size:.74rem;font-weight:500}
+.ph-item .ipr{margin-left:auto;color:var(--copper-light);font-family:'Playfair Display',serif;font-size:.9rem}
+.ph-glow{
+  position:absolute;bottom:-50px;left:50%;transform:translateX(-50%);
+  width:240px;height:240px;border-radius:50%;
+  background:radial-gradient(circle,rgba(184,115,85,.18),transparent 70%);
+  filter:blur(24px);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{
+  background:var(--ink);border-top:1px solid var(--border);
+  padding:clamp(3rem,6vw,5rem) clamp(1.5rem,5vw,4rem) 2rem;
+}
+.ft-grid{
+  display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;
+  gap:3rem;max-width:1260px;margin:0 auto 3rem;
+}
+.ft-brand .n-brand{display:block;font-size:2rem;margin-bottom:1rem}
+.ft-desc{font-size:.8rem;line-height:1.85;color:var(--text-m);max-width:250px;margin-bottom:1.5rem}
+.ft-socials{display:flex;gap:.7rem}
+.ft-soc{
+  width:36px;height:36px;border-radius:50%;
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text-m);font-size:.78rem;transition:all var(--ease);cursor:none;
+}
+.ft-soc:hover{border-color:var(--copper);color:var(--copper);background:rgba(184,115,85,.08)}
+.ft-col h4{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--copper);margin-bottom:1.2rem}
+.ft-links{display:flex;flex-direction:column;gap:.7rem}
+.ft-links a{font-size:.8rem;color:var(--text-m);transition:color var(--ease)}
+.ft-links a:hover{color:var(--text-p)}
+.ft-hr p{font-size:.8rem;color:var(--text-m);line-height:1.85}
+.ft-hr strong{color:var(--text-s);font-weight:500}
+.nl-form{
+  display:flex;border-radius:10px;overflow:hidden;
+  border:1px solid var(--border);transition:border-color var(--ease);margin-top:.5rem;
+}
+.nl-form:focus-within{border-color:var(--copper)}
+.nl-form input{
+  flex:1;padding:11px 14px;background:var(--moss);
+  color:var(--text-p);font-size:.8rem;font-family:inherit;border:none;outline:none;
+}
+.nl-form button{
+  padding:0 16px;background:var(--copper);color:var(--ivory-warm);
+  font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500;
+  cursor:none;transition:background var(--ease);white-space:nowrap;
+}
+.nl-form button:hover{background:var(--copper-light)}
+.ft-bot{
+  max-width:1260px;margin:0 auto;padding-top:2rem;
+  border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;
+}
+.ft-copy{font-size:.72rem;color:var(--text-m)}
+.ft-legal{display:flex;gap:1.5rem}
+.ft-legal a{font-size:.72rem;color:var(--text-m);transition:color var(--ease)}
+.ft-legal a:hover{color:var(--copper)}
+
+/* ============================================================
+   FLOATING
+   ============================================================ */
+.wa-btn{
+  position:fixed;bottom:2rem;
+  width:52px;height:52px;border-radius:50%;
+  background:#25d366;color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.35rem;
+  z-index:900;box-shadow:0 4px 20px rgba(37,211,102,.4);
+  transition:all var(--ease);cursor:none;
+  animation:popIn .5s 2s cubic-bezier(.34,1.56,.64,1) both;
+}
+[dir=ltr] .wa-btn{right:2rem}
+[dir=rtl] .wa-btn{left:2rem}
+.wa-btn:hover{transform:scale(1.12)}
+.to-top{
+  position:fixed;bottom:6rem;
+  width:42px;height:42px;border-radius:50%;
+  background:var(--moss);border:1px solid var(--border);
+  color:var(--text-s);display:flex;align-items:center;justify-content:center;
+  font-size:1rem;z-index:900;transition:all var(--ease);cursor:none;
+  opacity:0;pointer-events:none;
+}
+[dir=ltr] .to-top{right:2rem}
+[dir=rtl] .to-top{left:2rem}
+.to-top.vis{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--copper);color:var(--ivory-warm);border-color:var(--copper)}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+@keyframes popIn{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+.rev{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s ease}
+.rev.in{opacity:1;transform:none}
+.revL{opacity:0;transform:translateX(-36px);transition:opacity .8s ease,transform .8s ease}
+.revL.in{opacity:1;transform:none}
+.revR{opacity:0;transform:translateX(36px);transition:opacity .8s ease,transform .8s ease}
+.revR.in{opacity:1;transform:none}
+.stg>*{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+.stg.in>*:nth-child(1){opacity:1;transform:none;transition-delay:0s}
+.stg.in>*:nth-child(2){opacity:1;transform:none;transition-delay:.1s}
+.stg.in>*:nth-child(3){opacity:1;transform:none;transition-delay:.2s}
+.stg.in>*:nth-child(4){opacity:1;transform:none;transition-delay:.3s}
+.stg.in>*:nth-child(5){opacity:1;transform:none;transition-delay:.4s}
+.stg.in>*:nth-child(6){opacity:1;transform:none;transition-delay:.5s}
+.stg.in>*:nth-child(7){opacity:1;transform:none;transition-delay:.6s}
+.stg.in>*:nth-child(8){opacity:1;transform:none;transition-delay:.7s}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media(max-width:1024px){
+  #hero{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .hero-left::after{display:none}
+  .hero-left{min-height:100vh;background:
+    linear-gradient(160deg,var(--ink) 40%,var(--forest) 100%),
+    url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=800&q=80') center/cover no-repeat;
+    background-blend-mode:multiply;
+  }
+  .ab-grid{grid-template-columns:1fr}
+  .ab-visual{height:400px;margin-bottom:2rem}
+  .ab-main{height:100%}
+  .off-grid{grid-template-columns:1fr 1fr}
+  .off-card.big{grid-column:span 2}
+  .g-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,180px)}
+  .g-item.w2{grid-column:span 2}
+  .g-item.r2{grid-row:span 1}
+  .ap-grid{grid-template-columns:1fr}
+  .ft-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  :root{--nav-h:62px}
+  .n-links,.n-cta{display:none}
+  .hamburger{display:flex}
+  .bk-grid{grid-template-columns:1fr}
+  .f-row{grid-template-columns:1fr}
+  .off-grid{grid-template-columns:1fr}
+  .off-card.big{grid-column:span 1;min-height:320px}
+  .off-card.big .off-title{font-size:1.6rem}
+  .ft-grid{grid-template-columns:1fr}
+  .ft-bot{flex-direction:column;align-items:flex-start}
+  .ab-facts{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){
+  .h-btns{flex-direction:column}
+  .btn-fill,.btn-ghost{width:100%;justify-content:center}
+  .g-grid{grid-template-columns:1fr;grid-template-rows:auto}
+  .g-item,.g-item.w2,.g-item.r2{grid-column:span 1;grid-row:span 1;height:200px}
+  .ab-facts{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="ldr">
+  <div class="ldr-word">
+    <span>V</span><span>E</span><span>R</span><span>D</span><span>A</span><span>N</span><span>T</span>
+  </div>
+  <div class="ldr-tagline" data-key="loader_tag">Nature's Finest, Cup by Cup</div>
+</div>
+
+<!-- CURSOR -->
+<div id="cur">
+  <div class="c-outer" id="cOuter"></div>
+  <div class="c-inner" id="cInner"></div>
+</div>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mobMenu">
+  <button class="mob-x n-btn" id="mobX">✕</button>
+  <div class="n-links" id="mobLinks">
+    <a href="#about" data-key="nav_about">About</a>
+    <a href="#menu" data-key="nav_menu">Menu</a>
+    <a href="#offers" data-key="nav_offers">Offers</a>
+    <a href="#gallery" data-key="nav_gallery">Gallery</a>
+    <a href="#reviews" data-key="nav_reviews">Reviews</a>
+    <a href="#booking" data-key="nav_book">Reserve</a>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="nav">
+  <a class="n-brand" href="#">Verdant</a>
+  <div class="n-links">
+    <a href="#about" data-key="nav_about">About</a>
+    <a href="#menu" data-key="nav_menu">Menu</a>
+    <a href="#offers" data-key="nav_offers">Offers</a>
+    <a href="#gallery" data-key="nav_gallery">Gallery</a>
+    <a href="#reviews" data-key="nav_reviews">Reviews</a>
+    <a href="#booking" data-key="nav_book">Reserve</a>
+  </div>
+  <div class="n-ctrl">
+    <button class="n-btn n-lang" id="langBtn">عربي</button>
+    <button class="n-btn" id="themeBtn">☀</button>
+    <a href="#booking" class="n-cta" data-key="nav_cta">Order Now</a>
+    <button class="hamburger" id="burger">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="h-eyebrow" data-key="hero_badge">Single Origin Specialty Coffee</div>
+    <h1 class="h-title" data-key="hero_h1">Rooted in<br><em>Nature,</em><br><strong>Refined</strong><br>by Craft</h1>
+    <p class="h-desc" data-key="hero_p">From ancient highland forests to your cup — each bean carries the whisper of its origin. We are custodians of that story.</p>
+    <div class="h-btns">
+      <a href="#menu" class="btn-fill" data-key="hero_cta1">Explore Menu →</a>
+      <a href="#booking" class="btn-ghost" data-key="hero_cta2">Book a Table</a>
+    </div>
+    <div class="h-pills stg">
+      <div class="pill"><span class="pill-dot"></span><span data-key="pill1">12 Origins</span></div>
+      <div class="pill"><span class="pill-dot"></span><span data-key="pill2">Cold Brew</span></div>
+      <div class="pill"><span class="pill-dot"></span><span data-key="pill3">Forest Certified</span></div>
+      <div class="pill"><span class="pill-dot"></span><span data-key="pill4">8,000+ Guests</span></div>
+    </div>
+  </div>
+  <div class="hero-right"></div>
+  <div class="h-scroll" data-key="scroll">Scroll</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="ab-grid wrap">
+    <div class="ab-visual revL">
+      <div class="ab-main">
+        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=800&q=80" alt="Coffee craft">
+      </div>
+      <div class="ab-float">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&q=80" alt="Espresso">
+      </div>
+      <div class="ab-badge"><span class="yr">09</span><span class="lb" data-key="since">Since</span></div>
+    </div>
+    <div class="ab-text revR">
+      <div class="s-label"><span></span><span data-key="about_label">Our Story</span></div>
+      <h2 class="s-title" data-key="about_title">Grown in <em>Forest,<br>Brewed</em> with Love</h2>
+      <p class="s-sub" data-key="about_p1">We trace every bean to its source — ancient forest farms where altitude, rainfall and volcanic soil conspire to produce flavours that no industrial operation could replicate.</p>
+      <div class="ab-quote">
+        <p data-key="about_quote">"Coffee is not just a drink. It is a landscape, a climate, a tradition — poured into a cup."</p>
+        <cite data-key="about_cite">— Yusuf Al-Hakami, Founder</cite>
+      </div>
+      <p class="s-sub" data-key="about_p2">From Ethiopia's Yirgacheffe plateau to Yemen's ancient terraced farms, we travel to find what cannot be found on a spreadsheet.</p>
+      <div class="ab-facts stg">
+        <div class="ab-fact"><div class="ab-num">12+</div><div class="ab-lbl" data-key="fact1">Origins</div></div>
+        <div class="ab-fact"><div class="ab-num">40+</div><div class="ab-lbl" data-key="fact2">Blends</div></div>
+        <div class="ab-fact"><div class="ab-num">8K+</div><div class="ab-lbl" data-key="fact3">Guests</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="m-header rev wrap">
+    <div class="s-label" style="justify-content:center"><span></span><span data-key="menu_label">Our Selection</span></div>
+    <h2 class="s-title" data-key="menu_title">The <em>Menu</em></h2>
+  </div>
+  <div class="m-tabs rev wrap">
+    <button class="m-tab on" data-cat="all" data-key="cat_all">All</button>
+    <button class="m-tab" data-cat="espresso" data-key="cat_esp">Espresso</button>
+    <button class="m-tab" data-cat="latte" data-key="cat_lat">Latte</button>
+    <button class="m-tab" data-cat="cold" data-key="cat_cold">Cold Brew</button>
+    <button class="m-tab" data-cat="dessert" data-key="cat_des">Desserts</button>
+  </div>
+  <div class="m-grid wrap" id="mGrid"></div>
+</section>
+
+<!-- OFFERS -->
+<section id="offers">
+  <div class="ctr rev wrap">
+    <div class="s-label"><span></span><span data-key="offers_label">Limited Time</span></div>
+    <h2 class="s-title" data-key="offers_title">Special <em>Offers</em></h2>
+  </div>
+  <div class="off-grid wrap stg">
+    <div class="off-card big">
+      <div class="off-bg" style="background-image:url('https://images.unsplash.com/photo-1497515114629-f71d768fd07c?w=900&q=80')"></div>
+      <div class="off-body">
+        <span class="off-tag" data-key="off1_tag">Morning Forest</span>
+        <h3 class="off-title" data-key="off1_title">The Dawn<br>Ritual Set</h3>
+        <p class="off-desc" data-key="off1_desc">Double-origin espresso + warm croissant + cold-pressed juice. A morning reimagined.</p>
+        <div class="off-price"><span class="off-old">85 SAR</span><span class="off-new">59 SAR</span></div>
+      </div>
+    </div>
+    <div class="off-card">
+      <div class="off-bg" style="background-image:url('https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80')"></div>
+      <div class="off-body">
+        <span class="off-tag" data-key="off2_tag">Weekend</span>
+        <h3 class="off-title" data-key="off2_title">Cold Brew Box</h3>
+        <p class="off-desc" data-key="off2_desc">6-pack forest cold brew, home-delivered</p>
+        <div class="off-price"><span class="off-old">120 SAR</span><span class="off-new">89 SAR</span></div>
+      </div>
+    </div>
+    <div class="off-card">
+      <div class="off-bg" style="background-image:url('https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=600&q=80')"></div>
+      <div class="off-body">
+        <span class="off-tag" data-key="off3_tag">New</span>
+        <h3 class="off-title" data-key="off3_title">Dessert Trio</h3>
+        <p class="off-desc" data-key="off3_desc">Three artisan pastries with any specialty drink</p>
+        <div class="off-price"><span class="off-old">75 SAR</span><span class="off-new">55 SAR</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="ctr rev wrap">
+    <div class="s-label"><span></span><span data-key="gallery_label">Atmosphere</span></div>
+    <h2 class="s-title" data-key="gallery_title">A Visual <em>Journey</em></h2>
+  </div>
+  <div class="g-grid wrap">
+    <div class="g-item r2 w2">
+      <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=900&q=80" alt="Interior" loading="lazy">
+    </div>
+    <div class="g-item">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&q=80" alt="Latte art" loading="lazy">
+    </div>
+    <div class="g-item">
+      <img src="https://images.unsplash.com/photo-1512568400610-62da28bc8a13?w=500&q=80" alt="Espresso" loading="lazy">
+    </div>
+    <div class="g-item w2">
+      <img src="https://images.unsplash.com/photo-1559496417-e7f25cb247f3?w=800&q=80" alt="Coffee beans" loading="lazy">
+    </div>
+    <div class="g-item">
+      <img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=500&q=80" alt="Pastry" loading="lazy">
+    </div>
+    <div class="g-item">
+      <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=500&q=80" alt="Cold brew" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="ctr rev wrap">
+    <div class="s-label"><span></span><span data-key="reviews_label">Testimonials</span></div>
+    <h2 class="s-title" data-key="reviews_title">Words from Our <em>Guests</em></h2>
+  </div>
+  <div class="rv-wrap">
+    <div class="rv-track" id="rvTrack"></div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="bk-grid wrap">
+    <div class="revL">
+      <div class="s-label"><span></span><span data-key="book_label">Reserve Your Seat</span></div>
+      <h2 class="s-title" data-key="book_title">Make a <em>Reservation</em></h2>
+      <p class="s-sub" data-key="book_p">Secure your table and let us prepare an experience made just for you. Private and corporate events warmly welcomed.</p>
+      <h3 class="bk-info" style="margin-top:2rem" data-key="book_hours_title">Opening Hours</h3>
+      <div class="bk-details" style="margin-top:1rem">
+        <div class="bk-det"><span class="bk-det-ic">🕗</span><span data-key="hours1">Monday – Friday: 7:00 AM – 11:00 PM</span></div>
+        <div class="bk-det"><span class="bk-det-ic">🕙</span><span data-key="hours2">Saturday – Sunday: 8:00 AM – 12:00 AM</span></div>
+        <div class="bk-det"><span class="bk-det-ic">📍</span><span data-key="location">Al Olaya District, Riyadh, KSA</span></div>
+        <div class="bk-det"><span class="bk-det-ic">📞</span><span>+966 11 234 5678</span></div>
+      </div>
+    </div>
+    <div class="f-card revR">
+      <div class="f-row">
+        <div class="fg"><label data-key="form_fname">First Name</label><input type="text" placeholder="Yusuf"></div>
+        <div class="fg"><label data-key="form_lname">Last Name</label><input type="text" placeholder="Al-Hakami"></div>
+      </div>
+      <div class="f-row">
+        <div class="fg"><label data-key="form_date">Date</label><input type="date"></div>
+        <div class="fg"><label data-key="form_time">Time</label><input type="time"></div>
+      </div>
+      <div class="f-row">
+        <div class="fg">
+          <label data-key="form_guests">Guests</label>
+          <select><option>1 person</option><option>2 people</option><option>3–4 people</option><option>5+ people</option></select>
+        </div>
+        <div class="fg">
+          <label data-key="form_occasion">Occasion</label>
+          <select>
+            <option data-key="occ1">Casual Visit</option>
+            <option data-key="occ2">Business Meeting</option>
+            <option data-key="occ3">Special Occasion</option>
+            <option data-key="occ4">Private Event</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg"><label data-key="form_note">Special Requests</label><textarea placeholder="Any preferences or dietary needs…"></textarea></div>
+      <button class="f-submit" data-key="form_submit">Confirm Reservation ✦</button>
+    </div>
+  </div>
+</section>
+
+<!-- APP -->
+<section id="app">
+  <div class="ap-grid wrap">
+    <div class="revL">
+      <div class="s-label"><span></span><span data-key="app_label">Mobile App</span></div>
+      <h2 class="s-title" data-key="app_title">Your Forest Café,<br><em>In Your Pocket</em></h2>
+      <p class="s-sub" data-key="app_p">Order ahead, collect loyalty leaves, and unlock forest-exclusive seasonal menus. The experience starts before you walk through the door.</p>
+      <div class="ap-features">
+        <div class="ap-feat">
+          <div class="ap-icon">☕</div>
+          <div><h4 data-key="appf1_t">Order Ahead</h4><p data-key="appf1_d">Your drink ready the moment you arrive.</p></div>
+        </div>
+        <div class="ap-feat">
+          <div class="ap-icon">🌿</div>
+          <div><h4 data-key="appf2_t">Loyalty Leaves</h4><p data-key="appf2_d">Earn a leaf with every cup. Redeem for free drinks and forest experiences.</p></div>
+        </div>
+        <div class="ap-feat">
+          <div class="ap-icon">🎁</div>
+          <div><h4 data-key="appf3_t">Exclusive Drops</h4><p data-key="appf3_d">Early access to seasonal single-origins, app members only.</p></div>
+        </div>
+      </div>
+      <div class="ap-stores">
+        <a href="#" class="ap-store"><span class="ap-store-ico">🍎</span><div><small data-key="app_store_label">Download on the</small><strong>App Store</strong></div></a>
+        <a href="#" class="ap-store"><span class="ap-store-ico">▶</span><div><small data-key="app_play_label">Get it on</small><strong>Google Play</strong></div></a>
+      </div>
+    </div>
+    <div class="ph-wrap revR">
+      <div class="ph">
+        <div class="ph-screen">
+          <div class="ph-notch"></div>
+          <div class="ph-top">
+            <span class="ph-logo">Verdant</span>
+            <div class="ph-dot"></div>
+          </div>
+          <div class="ph-hero"><img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=400&q=80" alt="Coffee" loading="lazy"></div>
+          <div class="ph-order">
+            <div><small data-key="app_order_label">Your Order</small><strong data-key="app_order_name">Forest Latte</strong></div>
+            <span class="pr">38 <span style="font-size:.65rem">SAR</span></span>
+          </div>
+          <div class="ph-items">
+            <div class="ph-item">
+              <div class="ph-item-img"><img src="https://images.unsplash.com/photo-1512568400610-62da28bc8a13?w=100&q=80" alt="" loading="lazy"></div>
+              <div><small>Hot</small><span>Espresso Verdant</span></div>
+              <span class="ipr">28</span>
+            </div>
+            <div class="ph-item">
+              <div class="ph-item-img"><img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=100&q=80" alt="" loading="lazy"></div>
+              <div><small>Pastry</small><span>Forest Croissant</span></div>
+              <span class="ipr">22</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ph-glow"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-grid">
+    <div class="ft-brand">
+      <span class="n-brand">Verdant</span>
+      <p class="ft-desc" data-key="footer_desc">Rooted in nature. Brewed with intention. Every cup tells the story of its forest origin.</p>
+      <div class="ft-socials">
+        <a href="#" class="ft-soc">IG</a>
+        <a href="#" class="ft-soc">TW</a>
+        <a href="#" class="ft-soc">FB</a>
+        <a href="#" class="ft-soc">TK</a>
+        <a href="#" class="ft-soc">YT</a>
+      </div>
+    </div>
+    <div class="ft-col">
+      <h4 data-key="footer_explore">Explore</h4>
+      <div class="ft-links">
+        <a href="#about" data-key="nav_about">About Us</a>
+        <a href="#menu" data-key="nav_menu">Our Menu</a>
+        <a href="#offers" data-key="nav_offers">Offers</a>
+        <a href="#gallery" data-key="nav_gallery">Gallery</a>
+        <a href="#booking" data-key="nav_book">Reserve</a>
+      </div>
+    </div>
+    <div class="ft-col ft-hr">
+      <h4 data-key="footer_hours">Hours</h4>
+      <p><strong data-key="footer_weekday">Mon – Fri</strong><br>7:00 AM – 11:00 PM</p>
+      <p style="margin-top:1rem"><strong data-key="footer_weekend">Sat – Sun</strong><br>8:00 AM – 12:00 AM</p>
+      <p style="margin-top:1rem"><strong data-key="footer_phone">Phone</strong><br>+966 11 234 5678</p>
+    </div>
+    <div class="ft-col">
+      <h4 data-key="footer_newsletter">Newsletter</h4>
+      <p style="font-size:.76rem;color:var(--text-m);margin-bottom:1rem" data-key="footer_nl_desc">Seasonal harvests, exclusive events, and coffee stories.</p>
+      <div class="nl-form">
+        <input type="email" placeholder="your@email.com" data-key-placeholder="footer_nl_ph">
+        <button data-key="footer_nl_btn">Join</button>
+      </div>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <p class="ft-copy" data-key="footer_copy">© 2024 Verdant Coffee. All rights reserved.</p>
+    <div class="ft-legal">
+      <a href="#" data-key="footer_privacy">Privacy Policy</a>
+      <a href="#" data-key="footer_terms">Terms of Use</a>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING -->
+<a href="https://wa.me/966112345678" class="wa-btn" aria-label="WhatsApp">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.49"/></svg>
+</a>
+<button class="to-top" id="toTop">↑</button>
+
+<script>
+/* ============================================================
+   TRANSLATIONS
+   ============================================================ */
+const T = {
+  en:{
+    loader_tag:"Nature's Finest, Cup by Cup",
+    nav_about:"About",nav_menu:"Menu",nav_offers:"Offers",nav_gallery:"Gallery",nav_reviews:"Reviews",nav_book:"Reserve",nav_cta:"Order Now",
+    hero_badge:"Single Origin Specialty Coffee",
+    hero_h1:"Rooted in<br><em>Nature,</em><br><strong>Refined</strong><br>by Craft",
+    hero_p:"From ancient highland forests to your cup — each bean carries the whisper of its origin. We are custodians of that story.",
+    hero_cta1:"Explore Menu →",hero_cta2:"Book a Table",
+    pill1:"12 Origins",pill2:"Cold Brew",pill3:"Forest Certified",pill4:"8,000+ Guests",
+    scroll:"Scroll",
+    about_label:"Our Story",about_title:"Grown in <em>Forest,<br>Brewed</em> with Love",
+    about_p1:"We trace every bean to its source — ancient forest farms where altitude, rainfall and volcanic soil conspire to produce flavours that no industrial operation could replicate.",
+    about_quote:'"Coffee is not just a drink. It is a landscape, a climate, a tradition — poured into a cup."',
+    about_cite:"— Yusuf Al-Hakami, Founder",
+    about_p2:"From Ethiopia's Yirgacheffe plateau to Yemen's ancient terraced farms, we travel to find what cannot be found on a spreadsheet.",
+    since:"Since",fact1:"Origins",fact2:"Blends",fact3:"Guests",
+    menu_label:"Our Selection",menu_title:"The <em>Menu</em>",
+    cat_all:"All",cat_esp:"Espresso",cat_lat:"Latte",cat_cold:"Cold Brew",cat_des:"Desserts",
+    offers_label:"Limited Time",offers_title:"Special <em>Offers</em>",
+    off1_tag:"Morning Forest",off1_title:"The Dawn<br>Ritual Set",off1_desc:"Double-origin espresso + warm croissant + cold-pressed juice. A morning reimagined.",
+    off2_tag:"Weekend",off2_title:"Cold Brew Box",off2_desc:"6-pack forest cold brew, home-delivered",
+    off3_tag:"New",off3_title:"Dessert Trio",off3_desc:"Three artisan pastries with any specialty drink",
+    gallery_label:"Atmosphere",gallery_title:"A Visual <em>Journey</em>",
+    reviews_label:"Testimonials",reviews_title:"Words from Our <em>Guests</em>",
+    book_label:"Reserve Your Seat",book_title:"Make a <em>Reservation</em>",
+    book_p:"Secure your table and let us prepare an experience made just for you. Private and corporate events warmly welcomed.",
+    book_hours_title:"Opening Hours",
+    hours1:"Monday – Friday: 7:00 AM – 11:00 PM",hours2:"Saturday – Sunday: 8:00 AM – 12:00 AM",
+    location:"Al Olaya District, Riyadh, KSA",
+    form_fname:"First Name",form_lname:"Last Name",form_date:"Date",form_time:"Time",form_guests:"Guests",form_occasion:"Occasion",form_note:"Special Requests",form_submit:"Confirm Reservation ✦",
+    occ1:"Casual Visit",occ2:"Business Meeting",occ3:"Special Occasion",occ4:"Private Event",
+    app_label:"Mobile App",app_title:"Your Forest Café,<br><em>In Your Pocket</em>",
+    app_p:"Order ahead, collect loyalty leaves, and unlock forest-exclusive seasonal menus. The experience starts before you walk through the door.",
+    appf1_t:"Order Ahead",appf1_d:"Your drink ready the moment you arrive.",
+    appf2_t:"Loyalty Leaves",appf2_d:"Earn a leaf with every cup. Redeem for free drinks and forest experiences.",
+    appf3_t:"Exclusive Drops",appf3_d:"Early access to seasonal single-origins, app members only.",
+    app_store_label:"Download on the",app_play_label:"Get it on",
+    app_order_label:"Your Order",app_order_name:"Forest Latte",
+    footer_desc:"Rooted in nature. Brewed with intention. Every cup tells the story of its forest origin.",
+    footer_explore:"Explore",footer_hours:"Hours",footer_phone:"Phone",footer_newsletter:"Newsletter",
+    footer_nl_desc:"Seasonal harvests, exclusive events, and coffee stories.",
+    footer_nl_ph:"your@email.com",footer_nl_btn:"Join",
+    footer_weekday:"Mon – Fri",footer_weekend:"Sat – Sun",
+    footer_copy:"© 2024 Verdant Coffee. All rights reserved.",
+    footer_privacy:"Privacy Policy",footer_terms:"Terms of Use",
+  },
+  ar:{
+    loader_tag:"أجود ما تمنحه الطبيعة، كوبًا بكوب",
+    nav_about:"عن فيردانت",nav_menu:"القائمة",nav_offers:"العروض",nav_gallery:"معرض الصور",nav_reviews:"التقييمات",nav_book:"احجز طاولة",nav_cta:"اطلب الآن",
+    hero_badge:"قهوة متخصصة أحادية المصدر",
+    hero_h1:"جذورها <em>الطبيعة،</em><br><strong>صُقلت</strong><br>بالحرفة",
+    hero_p:"من غابات الهضاب القديمة إلى كوبك — كل حبة تحمل همس مصدرها. نحن حراس تلك القصة.",
+    hero_cta1:"استعرض القائمة ←",hero_cta2:"احجز طاولة",
+    pill1:"12 مصدرًا",pill2:"كولد برو",pill3:"معتمد من الغابة",pill4:"+8,000 ضيف",
+    scroll:"تمرير",
+    about_label:"قصتنا",about_title:"نشأت في <em>الغابة،<br>نُقعت</em> بالحب",
+    about_p1:"نتتبع كل حبة إلى مصدرها — مزارع غابات قديمة حيث تتآمر الارتفاعات والأمطار والتربة البركانية لإنتاج نكهات لا يستطيع أي إنتاج صناعي مضاهاتها.",
+    about_quote:'"القهوة ليست مجرد مشروب. هي منظر طبيعي، مناخ، تقليد — يُسكب في كوب."',
+    about_cite:"— يوسف الحكمي، المؤسس",
+    about_p2:"من هضبة يرغاشيف الإثيوبية إلى مزارع اليمن المدرجة القديمة، نسافر لنجد ما لا يمكن إيجاده في جدول بيانات.",
+    since:"منذ",fact1:"مصادر",fact2:"مزيج",fact3:"ضيوف",
+    menu_label:"تشكيلتنا",menu_title:"<em>القائمة</em>",
+    cat_all:"الكل",cat_esp:"إسبريسو",cat_lat:"لاتيه",cat_cold:"كولد برو",cat_des:"حلويات",
+    offers_label:"لفترة محدودة",offers_title:"عروض <em>خاصة</em>",
+    off1_tag:"صباح الغابة",off1_title:"طقم فجر<br>الطقوس",off1_desc:"إسبريسو مزدوج المصدر + كرواسان دافئ + عصير مضغوط على البارد",
+    off2_tag:"نهاية الأسبوع",off2_title:"صندوق كولد برو",off2_desc:"6 علب كولد برو غابات، توصيل للمنزل",
+    off3_tag:"جديد",off3_title:"ثلاثي الحلويات",off3_desc:"ثلاث معجنات حرفية مع أي مشروب متخصص",
+    gallery_label:"الأجواء",gallery_title:"رحلة <em>بصرية</em>",
+    reviews_label:"آراء الضيوف",reviews_title:"كلمات من <em>ضيوفنا</em>",
+    book_label:"احجز مقعدك",book_title:"قدّم <em>حجزك</em>",
+    book_p:"احجز طاولتك ودعنا نعد تجربة مُصممة خصيصًا لك. الفعاليات الخاصة وحجوزات الشركات مرحب بها.",
+    book_hours_title:"ساعات العمل",
+    hours1:"الاثنين – الجمعة: 7:00 صباحًا – 11:00 مساءً",hours2:"السبت – الأحد: 8:00 صباحًا – 12:00 منتصف الليل",
+    location:"حي العليا، الرياض، المملكة العربية السعودية",
+    form_fname:"الاسم الأول",form_lname:"اسم العائلة",form_date:"التاريخ",form_time:"الوقت",form_guests:"عدد الضيوف",form_occasion:"المناسبة",form_note:"طلبات خاصة",form_submit:"تأكيد الحجز ✦",
+    occ1:"زيارة عادية",occ2:"اجتماع عمل",occ3:"مناسبة خاصة",occ4:"فعالية خاصة",
+    app_label:"تطبيق الجوال",app_title:"مقهى غابتك،<br><em>في جيبك</em>",
+    app_p:"اطلب مسبقًا، اجمع أوراق الولاء، وافتح قوائم موسمية حصرية للغابة. التجربة تبدأ قبل أن تدخل من الباب.",
+    appf1_t:"اطلب مسبقًا",appf1_d:"مشروبك جاهز لحظة وصولك.",
+    appf2_t:"أوراق الولاء",appf2_d:"اكسب ورقة مع كل كوب. استبدلها بمشروبات مجانية.",
+    appf3_t:"إصدارات حصرية",appf3_d:"وصول مبكر للأصناف الموسمية لأعضاء التطبيق فقط.",
+    app_store_label:"حمّل من",app_play_label:"احصل عليه من",
+    app_order_label:"طلبك",app_order_name:"لاتيه الغابة",
+    footer_desc:"جذورها في الطبيعة. تُصنع بنية. كل كوب يحكي قصة مصدره في الغابة.",
+    footer_explore:"استكشف",footer_hours:"ساعات العمل",footer_phone:"الهاتف",footer_newsletter:"النشرة البريدية",
+    footer_nl_desc:"حصاد موسمي وفعاليات حصرية وقصص قهوة.",
+    footer_nl_ph:"بريدك@الإلكتروني.com",footer_nl_btn:"انضم",
+    footer_weekday:"الاثنين – الجمعة",footer_weekend:"السبت – الأحد",
+    footer_copy:"© 2024 فيردانت كوفي. جميع الحقوق محفوظة.",
+    footer_privacy:"سياسة الخصوصية",footer_terms:"شروط الاستخدام",
+  }
+};
+
+const menuItems=[
+  {cat:'espresso',name:{en:'Espresso Verdant',ar:'إسبريسو فيردانت'},desc:{en:'Ethiopian Yirgacheffe, 30ml. Bright acidity, blueberry finish, forest clean.',ar:'إثيوبي يرغاشيف، 30 مل. حموضة مشرقة، نهاية بلوبيري، نقاء الغابة.'},price:'28',rating:5,img:'https://images.unsplash.com/photo-1512568400610-62da28bc8a13?w=400&q=80',badge:{en:'Signature',ar:'مميز'}},
+  {cat:'espresso',name:{en:'Cortado Forest',ar:'كورتادو الغابة'},desc:{en:'Equal parts espresso and warm micro-foam. Balanced, precise, honest.',ar:'أجزاء متساوية من الإسبريسو والرغوة الدافئة. متوازن، دقيق، صادق.'},price:'32',rating:5,img:'https://images.unsplash.com/photo-1485808191679-5f86510bd9d4?w=400&q=80',badge:{en:'Popular',ar:'الأكثر طلبًا'}},
+  {cat:'latte',name:{en:'Forest Latte',ar:'لاتيه الغابة'},desc:{en:'Verdant-blend espresso with oat milk, honey and a whisper of cedar.',ar:'إسبريسو فيردانت مع حليب الشوفان والعسل ونسمة أرز.'},price:'38',rating:5,img:'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&q=80',badge:{en:'New',ar:'جديد'}},
+  {cat:'latte',name:{en:'Rose & Cardamom',ar:'ورد وهيل'},desc:{en:'Velvety latte layered with Damascene rose and green cardamom.',ar:'لاتيه مخملي مع ورد دمشقي وهيل أخضر.'},price:'40',rating:4,img:'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&q=80',badge:null},
+  {cat:'cold',name:{en:'Canopy Cold Brew',ar:'كولد برو المظلة'},desc:{en:'48-hour Kenyan cold steep. Chocolatey depth, zero bitterness, pure joy.',ar:'نقيع كيني 48 ساعة. عمق شوكولاتي، صفر مرارة، بهجة خالصة.'},price:'36',rating:5,img:'https://images.unsplash.com/photo-1544145945-f90425340c7e?w=400&q=80',badge:{en:'Best Seller',ar:'الأكثر مبيعًا'}},
+  {cat:'cold',name:{en:'Mint Cascade',ar:'شلال النعناع'},desc:{en:'Cold brew over fresh mint and a touch of wild honey. Pure forest in a glass.',ar:'كولد برو مع نعناع طازج وقطرة عسل بري. غابة خالصة في كوب.'},price:'39',rating:4,img:'https://images.unsplash.com/photo-1559496417-e7f25cb247f3?w=400&q=80',badge:{en:'Seasonal',ar:'موسمي'}},
+  {cat:'dessert',name:{en:'Honey Fig Tart',ar:'تارت التين والعسل'},desc:{en:'Buttery pastry crust with mascarpone, caramelised fig and forest honey.',ar:'قشرة معجنات زبدانية مع ماسكاربوني وتين كراميل وعسل الغابة.'},price:'34',rating:5,img:'https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=400&q=80',badge:{en:"Chef's Pick",ar:'اختيار الشيف'}},
+  {cat:'dessert',name:{en:'Copper Fondant',ar:'فوندان النحاس'},desc:{en:'Warm dark chocolate molten cake with single-origin espresso gelato.',ar:'كيكة شوكولاتة داكنة ساخنة مع جيلاتو إسبريسو أحادي المصدر.'},price:'40',rating:5,img:'https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=400&q=80',badge:null},
+];
+
+const reviews=[
+  {text:{en:'"The Forest Latte with cedar is unlike anything else. It genuinely tastes like a morning walk through woodland translated into a cup."',ar:'"لاتيه الغابة بالأرز لا مثيل له. يشعرك فعلاً بنزهة صباحية في الغابة مُترجمة إلى كوب."'},name:{en:'Layla Nasser',ar:'ليلى ناصر'},role:{en:'Botanist',ar:'عالمة نباتات'},img:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80',stars:5},
+  {text:{en:'"I have been travelling for coffee for 20 years. The Canopy Cold Brew stopped me in my tracks. Exceptional clarity of flavour."',ar:'"أسافر من أجل القهوة منذ 20 عامًا. كولد برو المظلة أوقفني في مساري. وضوح نكهة استثنائي."'},name:{en:'Thomas Weir',ar:'توماس وير'},role:{en:'Coffee Explorer',ar:'مستكشف قهوة'},img:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80',stars:5},
+  {text:{en:'"The space breathes. The coffee whispers. Verdant is a sanctuary for those who believe that slowing down is its own luxury."',ar:'"المكان يتنفس. القهوة تهمس. فيردانت ملجأ لمن يؤمن بأن التباطؤ هو الرفاهية بعينها."'},name:{en:'Rana Al-Omari',ar:'رنا العمري'},role:{en:'Interior Architect',ar:'مهندسة معمارية'},img:'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80',stars:5},
+  {text:{en:'"Every item on the menu is a considered decision. The Honey Fig Tart deserves its own Instagram account."',ar:'"كل عنصر في القائمة قرار مدروس. تارت التين والعسل يستحق حسابه على إنستغرام."'},name:{en:'Ibrahim Khalil',ar:'إبراهيم خليل'},role:{en:'Food Photographer',ar:'مصور طعام'},img:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80',stars:5},
+  {text:{en:'"Verdant manages something rare: a café that is simultaneously calm and alive. I go for the espresso; I stay for the atmosphere."',ar:'"فيردانت يحقق شيئًا نادرًا: مقهى هادئ وحيوي في آنٍ واحد. أذهب للإسبريسو وأبقى للأجواء."'},name:{en:'Sana Hussain',ar:'سنا حسين'},role:{en:'Journalist',ar:'صحفية'},img:'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=100&q=80',stars:5},
+  {text:{en:'"The copper rose accents, the forest greens, the smell of fresh roast — Verdant is the café I did not know I needed."',ar:'"لمسات النحاس والورد، الأخضر الحرجي، رائحة التحميص الطازج — فيردانت المقهى الذي لم أعرف أنني أحتاجه."'},name:{en:'Peter Marchand',ar:'بيتر مارشان'},role:{en:'Writer',ar:'كاتب'},img:'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80',stars:5},
+];
+
+/* ============================================================
+   STATE & UTILS
+   ============================================================ */
+let lang='en',theme='dark',activeCat='all';
+const html=document.documentElement;
+function t(k){return T[lang][k]||''}
+
+/* ============================================================
+   LOADER
+   ============================================================ */
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    document.getElementById('ldr').classList.add('out');
+    initReveal();
+  },1900);
+});
+
+/* ============================================================
+   CURSOR
+   ============================================================ */
+const cur=document.getElementById('cur');
+const cO=document.getElementById('cOuter');
+const cI=document.getElementById('cInner');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cI.style.left=mx+'px';cI.style.top=my+'px'});
+(function animC(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;cO.style.left=rx+'px';cO.style.top=ry+'px';requestAnimationFrame(animC)})();
+document.querySelectorAll('a,button,.m-card,.g-item,.off-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cur.classList.add('hov'));
+  el.addEventListener('mouseleave',()=>cur.classList.remove('hov'));
+});
+document.addEventListener('mousedown',()=>cur.classList.add('clk'));
+document.addEventListener('mouseup',()=>cur.classList.remove('clk'));
+
+/* ============================================================
+   SCROLL
+   ============================================================ */
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('sc',scrollY>50);
+  document.getElementById('toTop').classList.toggle('vis',scrollY>400);
+},{passive:true});
+document.getElementById('toTop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+/* ============================================================
+   NAV
+   ============================================================ */
+document.getElementById('burger').addEventListener('click',()=>document.getElementById('mobMenu').classList.add('open'));
+document.getElementById('mobX').addEventListener('click',()=>document.getElementById('mobMenu').classList.remove('open'));
+document.querySelectorAll('#mobMenu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('mobMenu').classList.remove('open')));
+
+/* ============================================================
+   THEME
+   ============================================================ */
+document.getElementById('themeBtn').addEventListener('click',()=>{
+  theme=theme==='dark'?'light':'dark';
+  html.setAttribute('data-theme',theme);
+  document.getElementById('themeBtn').textContent=theme==='dark'?'☀':'🌙';
+});
+
+/* ============================================================
+   LANG
+   ============================================================ */
+document.getElementById('langBtn').addEventListener('click',()=>{
+  lang=lang==='en'?'ar':'en';
+  html.setAttribute('lang',lang);
+  html.setAttribute('dir',lang==='ar'?'rtl':'ltr');
+  html.setAttribute('data-lang',lang);
+  document.getElementById('langBtn').textContent=lang==='en'?'عربي':'EN';
+  applyT();
+  renderMenu(activeCat);
+  renderReviews();
+});
+
+function applyT(){
+  document.querySelectorAll('[data-key]').forEach(el=>{
+    const k=el.getAttribute('data-key');
+    if(T[lang][k]!==undefined)el.innerHTML=T[lang][k];
+  });
+  document.querySelectorAll('[data-key-placeholder]').forEach(el=>{
+    const k=el.getAttribute('data-key-placeholder');
+    if(T[lang][k])el.placeholder=T[lang][k];
+  });
+}
+
+/* ============================================================
+   MENU
+   ============================================================ */
+function renderMenu(cat){
+  activeCat=cat;
+  const g=document.getElementById('mGrid');g.innerHTML='';
+  const items=cat==='all'?menuItems:menuItems.filter(i=>i.cat===cat);
+  items.forEach((item,i)=>{
+    const s='★'.repeat(item.rating)+'☆'.repeat(5-item.rating);
+    const b=item.badge?`<span class="m-tag">${item.badge[lang]}</span>`:'';
+    const c=document.createElement('div');
+    c.className='m-card on';
+    c.innerHTML=`
+      <div class="m-img"><img src="${item.img}" alt="${item.name[lang]}" loading="lazy">${b}</div>
+      <div class="m-body">
+        <div class="m-name">${item.name[lang]}</div>
+        <div class="m-desc">${item.desc[lang]}</div>
+        <div class="m-foot">
+          <div><div class="m-stars">${s}</div><div class="m-price">${item.price} SAR</div></div>
+          <button class="m-add">+</button>
+        </div>
+      </div>`;
+    g.appendChild(c);
+  });
+  g.querySelectorAll('.m-card,.m-add').forEach(el=>{
+    el.addEventListener('mouseenter',()=>cur.classList.add('hov'));
+    el.addEventListener('mouseleave',()=>cur.classList.remove('hov'));
+  });
+}
+
+document.querySelectorAll('.m-tab').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.m-tab').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    renderMenu(b.getAttribute('data-cat'));
+  });
+});
+
+/* ============================================================
+   REVIEWS
+   ============================================================ */
+function renderReviews(){
+  const tr=document.getElementById('rvTrack');tr.innerHTML='';
+  [...reviews,...reviews].forEach(r=>{
+    const s='★'.repeat(r.stars)+'☆'.repeat(5-r.stars);
+    const c=document.createElement('div');c.className='rv-card';
+    c.innerHTML=`
+      <div class="rv-stars">${s}</div>
+      <p class="rv-text">${r.text[lang]}</p>
+      <div class="rv-author">
+        <div class="rv-av"><img src="${r.img}" alt="${r.name[lang]}" loading="lazy"></div>
+        <div><div class="rv-name">${r.name[lang]}</div><div class="rv-role">${r.role[lang]}</div></div>
+      </div>`;
+    tr.appendChild(c);
+  });
+}
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+function initReveal(){
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}
+    });
+  },{threshold:.1});
+  document.querySelectorAll('.rev,.revL,.revR,.stg').forEach(el=>obs.observe(el));
+}
+
+/* ============================================================
+   SMOOTH SCROLL
+   ============================================================ */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}
+  });
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+renderMenu('all');
+renderReviews();
+
+document.querySelector('.f-submit').addEventListener('click',()=>{
+  alert(lang==='ar'?'✓ تم تأكيد حجزك! نتطلع لاستضافتك.':'✓ Reservation confirmed! We look forward to welcoming you.');
+});
+document.querySelector('.nl-form button').addEventListener('click',()=>{
+  const inp=document.querySelector('.nl-form input');
+  if(inp.value){alert(lang==='ar'?'شكرًا! تم تسجيلك.':'Thank you! You\'re subscribed.');inp.value='';}
+});
+</script>
+</body>
+</html>
